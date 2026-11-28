@@ -4,9 +4,21 @@ const cartButton = document.querySelector(".cart-button");
 const cartCount = document.querySelector(".cart-count");
 const toast = document.querySelector(".toast");
 const newsletter = document.querySelector(".newsletter");
+const businessDialog = document.querySelector(".business-dialog");
+const businessDialogTrigger = document.querySelector(".business-dialog-trigger");
 
 let cartItems = [];
 let toastTimeout;
+
+businessDialogTrigger.addEventListener("click", () => {
+  businessDialog.showModal();
+});
+
+businessDialog.addEventListener("click", (event) => {
+  if (event.target === businessDialog) {
+    businessDialog.close();
+  }
+});
 
 function showToast(message) {
   toast.textContent = message;
